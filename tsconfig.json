@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",                        // Output JS target
+    "module": "CommonJS",                      // Required for Node.js compatibility
+    "moduleResolution": "node",                // Resolve modules like Node.js
+    "outDir": "./dist",                        // Output folder for compiled files
+    "rootDir": "./src",                        // Source code root
+    "strict": true,                            // Enable all strict type-checking options
+    "esModuleInterop": true,                   // Allow default imports from CommonJS
+    "forceConsistentCasingInFileNames": true,  // Ensure consistent casing in imports
+    "skipLibCheck": true,                      // Skip checking declaration files (faster)
+    "resolveJsonModule": true,                 // Allow importing `.json` files
+    "types": ["node", "express"]               // Type declarations for Node.js and Express
+  },
+  "include": ["src/**/*.ts"],                  // Include all TS files in src/
+  "exclude": ["node_modules", "dist"]          // Exclude build and dependencies
+}
