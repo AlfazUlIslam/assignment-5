@@ -7,6 +7,8 @@ interface IEnv {
     MONGODB_URI: string;
     NODE_ENV: "development" | "production";
     SUPER_ADMIN_EMAIL: string;
+    SUPER_ADMIN_PASSWORD: string;
+    BCRYPT_SALT_ROUND: string;
 };
 
 const loadEnvVariables = (): IEnv => {
@@ -14,7 +16,9 @@ const loadEnvVariables = (): IEnv => {
         "PORT", 
         "MONGODB_URI", 
         "NODE_ENV",
-        "SUPER_ADMIN_EMAIL"
+        "SUPER_ADMIN_EMAIL",
+        "SUPER_ADMIN_PASSWORD",
+        "BCRYPT_SALT_ROUND"
     ];
 
     requiredEnvVariables.forEach((key) => {
@@ -34,7 +38,9 @@ const loadEnvVariables = (): IEnv => {
         PORT: process.env.PORT!,
         MONGODB_URI: process.env.MONGODB_URI!,
         NODE_ENV: process.env.NODE_ENV  as "development" | "production",
-        SUPER_ADMIN_EMAIL: process.env.SUPER_ADMIN_EMAIL as string
+        SUPER_ADMIN_EMAIL: process.env.SUPER_ADMIN_EMAIL as string,
+        SUPER_ADMIN_PASSWORD: process.env.SUPER_ADMIN_PASSWORD as string,
+        BCRYPT_SALT_ROUND: process.env.BCRYPT_SALT_ROUND as string
     };
 };
 
