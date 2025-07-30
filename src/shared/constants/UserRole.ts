@@ -1,0 +1,8 @@
+enum UserRole {
+  SUPER_ADMIN = 'super_admin',
+  ADMIN = 'admin',
+  DRIVER = 'driver',
+  RIDER = 'rider',
+};
+
+export default UserRole;
