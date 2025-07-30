@@ -6,13 +6,15 @@ interface IEnv {
     PORT: string;
     MONGODB_URI: string;
     NODE_ENV: "development" | "production";
+    SUPER_ADMIN_EMAIL: string;
 };
 
 const loadEnvVariables = (): IEnv => {
     const requiredEnvVariables: string[] = [ 
         "PORT", 
         "MONGODB_URI", 
-        "NODE_ENV"
+        "NODE_ENV",
+        "SUPER_ADMIN_EMAIL"
     ];
 
     requiredEnvVariables.forEach((key) => {
@@ -31,7 +33,8 @@ const loadEnvVariables = (): IEnv => {
     return {
         PORT: process.env.PORT!,
         MONGODB_URI: process.env.MONGODB_URI!,
-        NODE_ENV: process.env.NODE_ENV  as "development" | "production"
+        NODE_ENV: process.env.NODE_ENV  as "development" | "production",
+        SUPER_ADMIN_EMAIL: process.env.SUPER_ADMIN_EMAIL as string
     };
 };
 
