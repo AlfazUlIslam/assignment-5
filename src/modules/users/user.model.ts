@@ -1,5 +1,5 @@
 import { model, Schema } from "mongoose";
-import { IAuthProvider, IUser } from "./users.types";
+import { IAuthProvider, IUser } from "./user.types";
 import { UserRole, DriverStatus } from "../../shared/constants";
 
 const authProviderSchema = new Schema<IAuthProvider>({
