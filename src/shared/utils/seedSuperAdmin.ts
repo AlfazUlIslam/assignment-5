@@ -1,7 +1,7 @@
 import bcryptjs from "bcryptjs";
-import User from "../../modules/users/users.model";
+import User from "../../modules/users/user.model";
 import { env } from "../../config/env";
-import { IAuthProvider, IUser } from "../../modules/users/users.types";
+import { IAuthProvider, IUser } from "../../modules/users/user.types";
 import { UserRole, AuthProviderType } from "../constants";
 
 const seedSuperAdmin = async () => {
