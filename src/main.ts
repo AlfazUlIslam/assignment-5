@@ -2,6 +2,7 @@ import { env } from "./config/env";
 import { Server } from "http";
 import connectDatabase from "./config/connectDatabase";
 import app from "./app";
+import { seedSuperAdmin } from "./shared/utils";
 
 const port = env.PORT;
 const databaseUri = env.MONGODB_URI as string;
@@ -16,6 +17,7 @@ const startServer = () => {
 
 (async () => {
     startServer();
+    await seedSuperAdmin();
 })();
 
 process.on("SIGTERM", () => {
