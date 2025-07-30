@@ -16,4 +16,6 @@ export interface IUser {
     isBlocked: boolean;
     driverStatus?: DriverStatus;
     auths: IAuthProvider[];
-}
+    createdAt?: Date;
+    updatedAt?: Date;
+};
