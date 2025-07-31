@@ -1,9 +1,10 @@
 import express from "express";
 import { globalErrorHandler } from "./shared/middlewares";
-import { UserModule } from "./modules";
+import { AuthModule, UserModule } from "./modules";
 
 const app = express();
 
+AuthModule(app);
 UserModule(app);
 
 app.use(globalErrorHandler);

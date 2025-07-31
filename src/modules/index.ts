@@ -1,1 +1,2 @@
 export { default as UserModule } from "./users/user.module";
+export { default as AuthModule } from "./auth/auth.module";
