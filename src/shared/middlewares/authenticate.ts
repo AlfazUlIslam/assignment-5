@@ -8,14 +8,14 @@ const authenticate = async (req: Request, res: Response, next: NextFunction) => 
   try {
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      throw new AppError(401, "No token provided");
+      throw new AppError(401, "Unauthorized");
     }
 
     const token = authHeader.split(" ")[1];
     const decoded = jwt.verify(token, env.JWT_ACCESS_SECRET) as { id: string };
 
     const user = await User.findById(decoded.id).select("-password");
-    if (!user) throw new AppError(401, "User not found");
+    if (!user) throw new AppError(401, "Unauthorized");
     if (user.isBlocked) throw new AppError(403, "Your account is blocked");
 
     req.user = user;
