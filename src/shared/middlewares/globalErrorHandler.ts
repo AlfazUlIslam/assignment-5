@@ -1,4 +1,3 @@
-// src/middleware/globalErrorHandler.ts
 import { Request, Response, NextFunction } from "express";
 import { env } from "../../config/env";
 
