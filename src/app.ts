@@ -4,10 +4,11 @@ import { AuthModule, UserModule } from "./modules";
 
 const app = express();
 
+app.use(express.json());
+
 AuthModule(app);
 UserModule(app);
 
-app.use(express.json());
 app.use(globalErrorHandler);
 
 export default app;
