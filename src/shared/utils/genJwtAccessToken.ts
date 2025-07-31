@@ -5,7 +5,7 @@ export const genJwtAccessToken = (payload: JwtPayload) => {
     const token = jwt.sign(
         payload,
         env.JWT_ACCESS_SECRET,
-        env.JWT_ACCESS_EXPIRY as SignOptions
+        { expiresIn: env.JWT_ACCESS_EXPIRY } as SignOptions
     );
 
     return token;
