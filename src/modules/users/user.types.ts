@@ -6,6 +6,12 @@ export interface IAuthProvider {
     providerId: string;
 };
 
+export interface IDriverApplication {
+  licenseNumber: string;
+  vehicleType: string;
+  submittedAt: Date;
+}
+
 export interface IUser {
     _id?: Types.ObjectId;
     name: string;
@@ -15,6 +21,7 @@ export interface IUser {
     isAuthenticated: boolean;
     isBlocked: boolean;
     driverStatus?: DriverStatus;
+    driverApplication?: IDriverApplication;
     auths: IAuthProvider[];
     createdAt?: Date;
     updatedAt?: Date;

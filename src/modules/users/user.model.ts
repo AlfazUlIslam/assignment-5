@@ -1,5 +1,5 @@
 import { model, Schema } from "mongoose";
-import { IAuthProvider, IUser } from "./user.types";
+import { IAuthProvider, IDriverApplication, IUser } from "./user.types";
 import { UserRole, DriverStatus } from "../../shared/constants";
 
 const authProviderSchema = new Schema<IAuthProvider>({
@@ -8,6 +8,15 @@ const authProviderSchema = new Schema<IAuthProvider>({
 }, {
     versionKey: false,
     _id: false
+});
+
+const driverApplicationSchema = new Schema<IDriverApplication>({
+  licenseNumber: { type: String, required: true },
+  vehicleType: { type: String, required: true },
+  submittedAt: { type: Date, required: true }
+}, { 
+    versionKey: false, 
+    _id: false 
 });
 
 const userSchema = new Schema<IUser>({
@@ -26,6 +35,7 @@ const userSchema = new Schema<IUser>({
         enum: Object.values(DriverStatus),
         default: undefined
     },
+    driverApplication: { type: driverApplicationSchema },
     auths: [authProviderSchema]
 }, {
     timestamps: true,
