@@ -1,0 +1,1 @@
+export { default as createAdminService } from "./createAdmin.service";
