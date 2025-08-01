@@ -5,3 +5,4 @@ export { default as listPendingApplicationsController } from "./listPendingAppli
 export { default as approveDriverController } from "./approveDriver.controller";
 export { default as rejectDriverController } from "./rejectDriver.controller";
 export { default as blockUserController } from "./blockUser.controller";
+export { default as unblockUserController } from "./unblockUser.controller";
