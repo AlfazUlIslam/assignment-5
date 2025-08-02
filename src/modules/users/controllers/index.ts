@@ -8,3 +8,4 @@ export { default as blockUserController } from "./blockUser.controller";
 export { default as unblockUserController } from "./unblockUser.controller";
 export { default as suspendDriverController } from "./suspendDriver.controller";
 export { default as unsuspendDriverController } from "./unsuspendDriver.controller";
+export { default as setAvailabilityStatusController } from "./setAvailabilityStatus.controller";

@@ -36,6 +36,7 @@ const userSchema = new Schema<IUser>({
         default: undefined
     },
     driverApplication: { type: driverApplicationSchema },
+    isAvailable: { type: Boolean, default: false },
     auths: [authProviderSchema]
 }, {
     timestamps: true,
