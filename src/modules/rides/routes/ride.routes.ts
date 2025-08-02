@@ -6,6 +6,7 @@ import matchDriverToRideController from "../controllers/matchDriverToRide.contro
 import cancelRideController from "../controllers/cancelRide.controller";
 import getRideHistoryController from "../controllers/getRideHistory.controller";
 import acceptRideController from "../controllers/acceptRide.controller";
+import updateRideStatusController from "../controllers/updateRideStatus.controller";
 
 const router = Router();
 
@@ -14,5 +15,6 @@ router.patch("/match-driver/:id", authenticate, authorize(UserRole.SUPER_ADMIN, 
 router.patch("/cancel/:id", authenticate, authorize(UserRole.RIDER, UserRole.DRIVER), cancelRideController);
 router.get("/history", authenticate, authorize(UserRole.RIDER, UserRole.DRIVER), getRideHistoryController);
 router.patch("/accept/:id", authenticate, authorizeActiveDriver, acceptRideController);
+router.patch("/update-status/:id", authenticate, authorizeActiveDriver, updateRideStatusController);
 
 export default router;
