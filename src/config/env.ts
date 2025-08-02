@@ -11,9 +11,6 @@ interface IEnv {
     BCRYPT_SALT_ROUND: string;
     JWT_ACCESS_SECRET: string;
     JWT_ACCESS_EXPIRY: string;
-    SMTP_HOST: string;
-    SMTP_USER: string;
-    SMTP_PASS: string;
 };
 
 const loadEnvVariables = (): IEnv => {
@@ -25,10 +22,7 @@ const loadEnvVariables = (): IEnv => {
         "SUPER_ADMIN_PASSWORD",
         "BCRYPT_SALT_ROUND",
         "JWT_ACCESS_SECRET",
-        "JWT_ACCESS_EXPIRY",
-        "SMTP_HOST",
-        "SMTP_USER",
-        "SMTP_PASS"
+        "JWT_ACCESS_EXPIRY"
     ];
 
     requiredEnvVariables.forEach((key) => {
@@ -52,10 +46,7 @@ const loadEnvVariables = (): IEnv => {
         SUPER_ADMIN_PASSWORD: process.env.SUPER_ADMIN_PASSWORD as string,
         BCRYPT_SALT_ROUND: process.env.BCRYPT_SALT_ROUND as string,
         JWT_ACCESS_SECRET: process.env.JWT_ACCESS_SECRET as string,
-        JWT_ACCESS_EXPIRY: process.env.JWT_ACCESS_EXPIRY as string,
-        SMTP_HOST: process.env.SMTP_HOST as string,
-        SMTP_USER: process.env.SMTP_USER as string,
-        SMTP_PASS: process.env.SMTP_PASS as string
+        JWT_ACCESS_EXPIRY: process.env.JWT_ACCESS_EXPIRY as string
     };
 };
 
